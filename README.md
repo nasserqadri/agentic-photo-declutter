@@ -53,12 +53,10 @@ Then ask Claude: "Help me declutter my photo library." Claude will ask for acces
 
 ## How it works
 
-1. The script indexes your library and groups similar photos.
-2. Claude looks over the likely accidents.
-3. You compare photos on a page on your Mac, with a map of where each set was taken, and commit your choices a page at a time.
-4. The script checks your choices and puts the photos in a review album.
-5. You look through the album and say when to delete.
-6. The script confirms that only those photos went.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.svg">
+  <img src="docs/how-it-works-light.svg" alt="Diagram of the steps. 1: the script scans a copy of the library catalog. 2: Claude picks out accidental shots. 3: the script builds a review page. 4: you choose what to delete. 5: the script checks your choices and they go in a review album. 6: you look through the album and approve. 7: the script checks the album. 8: Claude, or you, presses Delete in Photos. 9: the script verifies that only those photos left. 10: Claude reports back.">
+</picture>
 
 ![The review page: a set of 14 similar photos, 13 marked Delete and one marked Keep, beside a map of where they were taken](docs/review-page.webp)
 
