@@ -4,6 +4,8 @@ An AI agent that finds similar, accidental and oversized items in an Apple Photo
 
 The agent runs the workflow: it calls the tools, reads their results, looks at the pictures that need judgment, and decides what to do next. Ordinary, tested code does everything that has to be exact, and a person approves every deletion.
 
+![Three near-identical selfies side by side, two marked Delete and one marked Keep, with the rest of the set and a small map below](docs/compare-view.webp)
+
 ## What makes it agentic
 
 - **It works toward a goal over many steps,** from indexing the library to confirming the result.
@@ -57,6 +59,10 @@ Then ask Claude: "Help me declutter my photo library." Claude will ask for acces
 4. The script checks your choices and puts the photos in a review album.
 5. You look through the album and say when to delete.
 6. The script confirms that only those photos went.
+
+![The review page: a set of 14 similar photos, 13 marked Delete and one marked Keep, beside a map of where they were taken](docs/review-page.webp)
+
+The photos and location in these screenshots are real. The dates, file names and sizes are made up.
 
 ## Good to know
 
