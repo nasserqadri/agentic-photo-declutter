@@ -16,7 +16,7 @@ The script never deletes anything and never writes to the Photos library. Deleti
 - Never edit an export, `state.json` or a generated script to get past a check.
 - Favorites, hidden items and items in a shared library are left out by the script. Leave them out.
 - Never empty Recently Deleted. It is the person's only way back.
-- The review page and work folder hold private photos. Keep them on the person's computer. Don't publish or upload them, or commit them to a repository.
+- The review page and work folder hold private photos and where they were taken. Keep them on the person's computer. Don't publish or upload them, or commit them to a repository.
 - You will see family photos and sometimes documents in the contact sheets. Don't describe or repeat personal details from them.
 
 ## Before you start
@@ -50,7 +50,7 @@ If the library isn't readable, the app running the command needs access under Sy
 
 **3. Build the page.** `python3 "$T" page --accidental 3,8,12-15`
 
-Tell the person to open `Review photos.html` in the output folder. Click a picture to compare a set, commit a page at a time, and click **Export committed choices for Claude** when ready. Progress is saved in that browser.
+Tell the person to open `Review photos.html` in the output folder. Each set has a map of where it was taken, drawn offline. Click a picture to compare a set, commit a page at a time, and click **Export committed choices for Claude** when ready. Progress is saved in that browser.
 
 **4. Check the export.** `python3 "$T" batch` reads the newest export in Downloads. Pass on what it left out, favorites by name.
 

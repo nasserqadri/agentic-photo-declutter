@@ -53,7 +53,7 @@ Then ask Claude: "Help me declutter my photo library." Claude will ask for acces
 
 1. The script indexes your library and groups similar photos.
 2. Claude looks over the likely accidents.
-3. You compare photos on a page on your Mac and commit your choices a page at a time.
+3. You compare photos on a page on your Mac, with a map of where each set was taken, and commit your choices a page at a time.
 4. The script checks your choices and puts the photos in a review album.
 5. You look through the album and say when to delete.
 6. The script confirms that only those photos went.
@@ -64,12 +64,13 @@ Then ask Claude: "Help me declutter my photo library." Claude will ask for acces
 - **Your iPhone may gain little.** If Optimize iPhone Storage is on, the phone already keeps small copies.
 - **Claude sees some pictures.** It views contact sheets of small thumbnails to pick out accidents, and may see Photos on screen if it does the deleting for you. The review page stays on your Mac. To skip the contact sheets, tell Claude not to use them.
 - **Some previews are small.** Photos whose full versions are only in iCloud show at low resolution. Videos show a still frame.
+- **Maps are drawn on your Mac.** Locations are rounded to about 1 km and never sent to a map service. They are saved in the review folder, so don't share it.
 - **Hidden and shared-library items are left out.**
 - **Apple can change the catalog.** The script reads an undocumented database. If a macOS update breaks it, it stops with a message.
 
 ## Status
 
-Version 1.0. The automated tests cover the safety rules on a made-up library, and the scan has been run on a real library of about 13,000 items. An earlier version of this workflow removed 637 photos and videos from that library in four reviewed batches, and each check found that only the approved items had gone. This packaged version hasn't yet been through a full delete on a real library, so start with a small batch.
+Version 1.1. The automated tests cover the safety rules on a made-up library, and the scan has been run on a real library of about 13,000 items. An earlier version of this workflow removed 637 photos and videos from that library in four reviewed batches, and each check found that only the approved items had gone. This packaged version hasn't yet been through a full delete on a real library, so start with a small batch.
 
 ## How this was built
 
@@ -86,4 +87,4 @@ The tests need no real photos. Don't commit review folders, exports or catalog c
 
 ## License
 
-MIT
+MIT. The map outlines in `assets/map.js` are from [Natural Earth](https://www.naturalearthdata.com/) (public domain), packaged by [world-atlas](https://github.com/topojson/world-atlas) (ISC license, Copyright 2013-2019 Michael Bostock).

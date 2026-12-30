@@ -22,7 +22,7 @@ Exit codes: 0 ok, 1 usage or environment problem, 2 a safety check failed (stop)
 import argparse, base64, collections, concurrent.futures as cf, datetime, glob, hashlib, json, os
 import shutil, sqlite3, subprocess, sys, time
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 APPLE_EPOCH = 978307200
 HERE = os.path.dirname(os.path.abspath(__file__))
 UUID_LEN = 36
@@ -116,14 +116,17 @@ def assets(c, everything=False):
         faces = quality = "0"
     live = ("(select max(r.ZDATALENGTH) from ZINTERNALRESOURCE r where r.ZASSET=a.Z_PK and r.ZRESOURCETYPE=3 "
             "and r.ZVERSION=0)" if "ZDATALENGTH" in columns(c, "ZINTERNALRESOURCE") else "0")
+    place = ("(select m.ZTITLE from ZMOMENT m where m.Z_PK=a.ZMOMENT)"
+             if "ZMOMENT" in A and "ZTITLE" in columns(c, "ZMOMENT") else "NULL")
     q = f"""select a.ZUUID, a.ZKIND, a.ZDATECREATED, a.ZFAVORITE, {col('ZOVERALLAESTHETICSCORE')},
         {col('ZORIGINALFILESIZE','b','0')}, {col('ZDURATION','a','0')}, {col('ZORIGINALFILENAME','b')},
         {col('ZWIDTH','a','0')}, {col('ZHEIGHT','a','0')}, {col('ZISDETECTEDSCREENSHOT','a','0')}, {score},
         {col('ZADJUSTMENTSSTATE','a','0')}, {col('ZIMPORTEDBYBUNDLEIDENTIFIER','b')}, {faces}, {quality}, {live},
         {col('ZBUNDLESCOPE','a','0')}, {col('ZVISIBILITYSTATE','a','0')}, {col('ZHIDDEN','a','0')},
-        {col('ZACTIVELIBRARYSCOPEPARTICIPATIONSTATE','a','0')}
+        {col('ZACTIVELIBRARYSCOPEPARTICIPATIONSTATE','a','0')},
+        {col('ZLATITUDE')}, {col('ZLONGITUDE')}, {place}
         from ZASSET a left join ZADDITIONALASSETATTRIBUTES b on b.ZASSET=a.Z_PK where a.ZTRASHEDSTATE=0"""
-    keys = "uuid kind t fav aes size dur name w h shot fail edited app nf fq live scope vis hidden shared".split()
+    keys = "uuid kind t fav aes size dur name w h shot fail edited app nf fq live scope vis hidden shared lat lon place".split()
     out = {}
     for r in c.execute(q):
         x = dict(zip(keys, r))
@@ -137,6 +140,14 @@ def assets(c, everything=False):
                 x[k] = x[k] or 0
             out[x["uuid"]] = x
     return out
+
+
+def location(x):
+    """Rounded to about 1 km, which is plenty for the map. Photos stores -180 when there's no location."""
+    lat, lon = x["lat"], x["lon"]
+    if lat is None or lon is None or not (-90 <= lat <= 90 and -180 < lon <= 180) or (lat == 0 and lon == 0):
+        return None
+    return [round(lat, 2), round(lon, 2)]
 
 
 def album_members(c, title):
@@ -485,7 +496,8 @@ def cmd_page(a):
         x = now[u]
         when = datetime.datetime.fromtimestamp(x["t"] + APPLE_EPOCH, datetime.timezone.utc).strftime("%d %b %Y")
         return [u, x["bytes"], when, x["kind"], round(x["dur"]), int(bool(t) and not x["fav"]), int(bool(x["fav"])),
-                x["name"] or "", int(done.get(u) == 2)]
+                x["name"] or "", int(done.get(u) == 2), location(x),
+                (x["place"] or "").replace("\xa0", " ") if location(x) else ""]
     lib = hashlib.sha256(os.path.abspath(library_path(a)).encode()).hexdigest()[:12]
     data = {"id": lib, "sets": [[row(u, t) for u, t in g] for g in sets],
             "accidental": [row(u, now[u]["kind"] == 0) for u in accidental], "videos": [row(u) for u in videos]}
@@ -493,6 +505,7 @@ def cmd_page(a):
     with open(os.path.join(out, "data.js"), "w", encoding="utf-8") as f:
         f.write("const D=" + json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     shutil.copyfile(os.path.join(HERE, "..", "assets", "review.html"), os.path.join(out, "Review photos.html"))
+    shutil.copyfile(os.path.join(HERE, "..", "assets", "map.js"), os.path.join(out, "map.js"))
     sharp = sum(r[8] for g in data["sets"] for r in g)
     print(f"{os.path.join(out, 'Review photos.html')}\n{len(sets)} look-alike sets, {len(accidental)} accidental, "
           f"{len(videos)} biggest videos. {sharp} of {sum(map(len, sets))} look-alikes have a sharp preview.")

@@ -192,6 +192,20 @@ class Library(unittest.TestCase):
         self.assertEqual([r[0] for r in page["accidental"]], [ID["black"]])
         self.run_tool("page", "--accidental", "999", code=1)
 
+    def test_locations_for_the_map(self):
+        for q in ("alter table ZASSET add ZLATITUDE", "alter table ZASSET add ZLONGITUDE", "alter table ZASSET add ZMOMENT",
+                  "create table ZMOMENT(Z_PK integer primary key,ZTITLE)", "insert into ZMOMENT values(1,'Old\xa0Town')",
+                  "update ZASSET set ZLATITUDE=-180,ZLONGITUDE=-180,ZMOMENT=1"):
+            self.sql(q)
+        self.sql("update ZASSET set ZLATITUDE=48.20849,ZLONGITUDE=16.37208 where ZUUID=?", ID["a1"])
+        rows = {r[0]: r[9:] for r in self.set_of(self.ready(), "a1")}
+        self.assertEqual(rows[ID["a1"]], [[48.21, 16.37], "Old Town"])
+        self.assertEqual(rows[ID["a2"]], [None, ""])  # Photos uses -180 for "no location"
+        self.assertTrue(os.path.exists(os.path.join(self.out, "map.js")))
+
+    def test_catalog_without_locations_still_works(self):
+        self.assertEqual({tuple(r[9:]) for g in self.ready()["sets"] for r in g}, {(None, "")})
+
     def test_library_is_not_modified(self):
         before = self.read(self.db)
         self.batch(["a2"])
