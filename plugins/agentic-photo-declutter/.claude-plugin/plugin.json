@@ -1,0 +1,7 @@
+{
+  "name": "agentic-photo-declutter",
+  "version": "1.0.0",
+  "description": "An AI agent that declutters Apple Photos with you. Finds similar, accidental and oversized items, lets you compare them side by side, and deletes only what you approve",
+  "author": { "name": "Nasser Qadri" },
+  "license": "MIT"
+}

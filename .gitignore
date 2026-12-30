@@ -1,0 +1,15 @@
+# Private data: never commit photos, catalogs or exports
+*.sqlite*
+*.photoslibrary/
+*.jpg
+*.jpeg
+*.heic
+*.mov
+*.applescript
+data.js
+photo-declutter-committed*.json
+Photo declutter review/
+.agentic-photo-declutter/
+__pycache__/
+.venv/
+.DS_Store

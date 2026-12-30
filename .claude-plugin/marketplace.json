@@ -1,0 +1,12 @@
+{
+  "name": "agentic-photo-declutter",
+  "description": "An AI agent that declutters Apple Photos with you. Finds similar, accidental and oversized items, lets you compare them side by side, and deletes only what you approve",
+  "owner": { "name": "Nasser Qadri" },
+  "plugins": [
+    {
+      "name": "agentic-photo-declutter",
+      "source": "./plugins/agentic-photo-declutter",
+      "description": "An AI agent that declutters Apple Photos with you. Finds similar, accidental and oversized items, lets you compare them side by side, and deletes only what you approve"
+    }
+  ]
+}
